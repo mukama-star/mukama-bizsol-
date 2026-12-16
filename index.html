@@ -31,16 +31,16 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;b
 </head>
 <body>
 <div id="app"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'UGX '+Number(n).toLocaleString('en-US');
-const ROLES={cashier:'Cashier / attendant',storekeeper:'Store keeper',manager:'Manager',director:'Director'},LOW=['cashier','storekeeper'];
+const ROLES={cashier:'Cashier / attendant',storekeeper:'Store keeper',manager:'Manager',director:'Director',in_charge:'In-charge',records_officer:'Records Officer',doctor:'Doctor',nurse:'Nurse',midwife:'Midwife'},LOW=['cashier','storekeeper'];
 const PERMS={money:'Record income and expenses',profit:'See profit and item cost prices',stock:'Record goods received',seeAll:'See all records and goods (live)',edit:'Edit or delete entries',reports:'View reports',staff:'Manage cashier and store keeper accounts',log:'See activity log'};
 const C=window.BIZSOL||{};
-const sb=(typeof supabase!=='undefined'&&C.url&&C.key&&!/PASTE/.test(C.url+C.key))?supabase.createClient(C.url,C.key):null;
+const sb=(typeof supabase!=='undefined'&&C.url&&C.key&&!/PASTE/.test(C.url+C.key))?supabase.createClient(C.url,C.key,{auth:{experimental:{passkey:true}}}):null;
 let db=null,me=null,tab='records',editId=null,editS=null,period=7,msg='',kind='',showSetup=false,det=null,selM='',qM='',editM=null,ch=null,tm=null,ow=null,otab='biz',ownerScr=false,price=10000,payto='',off=false;
 const rnd=()=>[...crypto.getRandomValues(new Uint8Array(5))].map(x=>x.toString(36).padStart(2,'0')).join('');
 const emailOf=(code,user)=>user.trim().toLowerCase()+'.'+code.trim().toLowerCase()+'@login.bizsol.app';
