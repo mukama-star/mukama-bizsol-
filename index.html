@@ -2,11 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123d2b">
 <meta name="description" content="Mukama BizSol business management">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BizSol">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="application-name" content="Mukama BizSol">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-750x1334.png">
 <title>Mukama BizSol</title>
 <style>
 :root{--green:#123d2b;--lime:#c5e7a2;--bg:#f4f7f3;--ink:#17251d;--muted:#647268;--line:#dce5dc}
@@ -40,9 +56,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;b
 #pwbox{position:fixed;inset:0;background:#000b;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
 #pwbox>div{background:#fff;border-radius:18px;padding:20px;max-width:360px;width:100%;text-align:center}
 #pwbox code{display:block;font-size:26px;letter-spacing:2px;background:#f2f7ef;border-radius:12px;padding:14px;margin:12px 0;user-select:all}
+#splash{position:fixed;inset:0;z-index:200;background:linear-gradient(#123d2b,#0b2a1e);color:#c5e7a2;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s;text-align:center}
+#splash svg{width:112px;height:112px;margin-bottom:18px}#splash b{font-size:26px;letter-spacing:.5px}#splash span{font-size:13px;color:#a0beaa;margin-top:6px}
+#splash i{display:block;width:34px;height:34px;border:4px solid #2a5a43;border-top-color:#c5e7a2;border-radius:50%;margin-top:26px;animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#instbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:90;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 6px 24px #0004;display:flex;flex-direction:column;gap:6px}
+#instbar span{font-size:13px;color:var(--muted)}#instbar div{display:flex;gap:8px;margin-top:4px}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
+<div id="splash"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#17513a"/><path d="M100 365V145h66l90 116 90-116h66v220h-67V245l-89 111-89-111v120z" fill="#c5e7a2"/><circle cx="404" cy="108" r="30" fill="#e8b92a" stroke="#b78a10" stroke-width="4"/></svg><b>Mukama BizSol</b><span>Business records made simple</span><i></i></div>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
@@ -311,6 +335,26 @@ if(s.rows){const rs=D[s.k]||[];if(!rs.length)return'';return`<h3>${esc(s.t)}</h3
 const fl=s.f.filter(x=>D[x[0]]);if(!fl.length)return'';return`<h3>${esc(s.t)}</h3><table>${fl.map(x=>`<tr><td class="l">${esc(x[1])}</td><td>${esc(D[x[0]])}</td></tr>`).join('')}</table>`}).join('');
 w.document.write(`<title>${esc(F.title)}</title><style>body{font:13px Arial;margin:24px}h1,h2{text-align:center;margin:2px}h3{background:#eee;padding:4px 6px;margin:14px 0 4px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px;text-align:left;vertical-align:top}.l{width:38%;font-weight:bold}</style><h1>${esc(pr.facility_name||db.biz.name)}</h1><p style="text-align:center">${esc([pr.city,pr.district,pr.postal_address,pr.contacts].filter(Boolean).join(' · '))}${pr.motto?'<br><i>'+esc(pr.motto)+'</i>':''}</p><h2>${esc(F.title)}</h2>${p?`<table><tr><td class="l">Patient</td><td>${esc(p.name)} (${esc(p.patient_no)})</td></tr><tr><td class="l">Sex / age</td><td>${esc(p.sex||'')} ${p.dob?age(p.dob)+' years':''}</td></tr><tr><td class="l">Telephone / next of kin</td><td>${esc(p.phone||'')} / ${esc(p.kin_name||'')} ${esc(p.kin_phone||'')}</td></tr></table>`:''}${body}<p style="margin-top:30px">Signature: ____________________ &nbsp; Stamp: ____________ &nbsp; Date: ____________</p>`);w.document.close();w.focus();setTimeout(()=>w.print(),300);log('Printed '+F.title)}
 async function getForm(id){const r=await sb.from('clinical_forms').select('*').eq('id',id).single();if(r.error){say(esc(fe(r.error)),'err');return null}let c={};if(can('confidential')){const q2=await sb.from('clinical_form_conf').select('data').eq('form_id',id).maybeSingle();c=(q2.data&&q2.data.data)||{}}return{row:r.data,conf:c}}
+
+/* ---- install, splash, version ---- */
+const APP_VER='14';
+let dInst=null;
+const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent||'');
+async function doInstall(){if(!dInst)return;dInst.prompt();try{await dInst.userChoice}catch(x){}dInst=null;const b=document.getElementById('instbar');if(b)b.remove();render()}
+function showInst(){if(standalone()||document.getElementById('instbar'))return;if(Date.now()-(+localStorage.getItem('bz_inst_no')||0)<6048e5)return;
+const d=document.createElement('div');d.id='instbar';
+d.innerHTML=dInst?'<b>Install Mukama BizSol</b><span>Add it to your home screen for full-screen use and offline entry.</span><div><button class="p" id="instgo" type="button">Install</button><button class="s" id="instno" type="button">Not now</button></div>':'<b>Install Mukama BizSol</b><span>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</span><div><button class="s" id="instno" type="button">Got it</button></div>';
+document.body.appendChild(d);document.getElementById('instno').onclick=()=>{localStorage.setItem('bz_inst_no',String(Date.now()));d.remove()};const g=document.getElementById('instgo');if(g)g.onclick=doInstall}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dInst=e;showInst()});
+window.addEventListener('appinstalled',()=>{dInst=null;const b=document.getElementById('instbar');if(b)b.remove()});
+if(isIOS()&&!standalone())setTimeout(showInst,4000);
+const appPanel=()=>`<div class="panel"><h2>App</h2><p class="muted">Mukama BizSol version ${APP_VER} · ${standalone()?'Installed on this device':'Running in the browser'}</p>${standalone()?'':dInst?'<button class="p" data-app="install" type="button">Install app</button> ':isIOS()?'<p class="muted">To install: tap Share, then Add to Home Screen.</p>':'<p class="muted">To install: open the browser menu and choose Install app or Add to Home screen.</p>'}<button class="s" data-app="update" type="button">Check for updates</button></div>`;
+const acc0=V.account;V.account=()=>acc0()+appPanel();
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-app]');if(!b)return;e.stopPropagation();
+if(b.dataset.app==='install'){await doInstall();return}
+say('Checking for updates...','ok');try{const r=await navigator.serviceWorker.getRegistration();if(!r){say('Updates are not available in this browser.','err');return}await r.update();say(r.installing||r.waiting?'An update was found. You will be asked to refresh in a moment.':'You have the latest version.','ok')}catch(x){say('Could not check. Are you online?','err')}},true);
+(function(){const sp=document.getElementById('splash');if(!sp)return;const t0=Date.now(),done=()=>{sp.style.opacity='0';setTimeout(()=>sp.remove(),450)},chk=()=>{const a=document.getElementById('app');if(a&&a.children.length&&Date.now()-t0>800)done();else setTimeout(chk,150)};chk();setTimeout(done,6000)})();
 
 const ownerLogin=()=>shell(`<div class="panel"><h2>Owner sign in</h2><form data-form="owner"><label>Email</label><input name="email" type="email" required><label>Password</label><input name="pw" type="password" required><button class="p">Sign in</button></form><button class="s" data-act="toown">Back</button></div>`);
 const OV={

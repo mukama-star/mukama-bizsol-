@@ -1,18 +1,48 @@
 {
   "name": "Mukama BizSol",
   "short_name": "BizSol",
+  "description": "Business records for farms, shops, clinics, drug shops, bars, restaurants, pharmacies, SACCOs and microfinance.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7f3",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#123d2b",
   "theme_color": "#123d2b",
-  "description": "Business records management app",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
+  ],
+  "prefer_related_applications": false,
   "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
